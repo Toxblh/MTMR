@@ -21,7 +21,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     /// Version found by a background update check that the user hasn't looked at yet (shown in the status menu).
     private var pendingUpdateVersion: String?
 
-    // Sparkle 2 API (the bundled framework is Sparkle 2.1.0). SUUpdater is the deprecated Sparkle 1 compat shim.
+    // Sparkle 2 API (the bundled framework is Sparkle 2.10.1). SUUpdater is the deprecated Sparkle 1 compat shim.
     // The controller is created un-started so the settings below are applied before the first scheduled check.
     private lazy var updaterController = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: self, userDriverDelegate: nil)
 

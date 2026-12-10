@@ -9,16 +9,9 @@
 #ifndef SUERRORS_H
 #define SUERRORS_H
 
-#if __has_feature(modules)
-#if __has_warning("-Watimport-in-framework-header")
-#pragma clang diagnostic ignored "-Watimport-in-framework-header"
-#endif
-@import Foundation;
-#else
 #import <Foundation/Foundation.h>
-#endif
 
-#if defined(BUILDING_SPARKLE_TOOL) || defined(BUILDING_SPARKLE_TESTS)
+#if defined(BUILDING_SPARKLE_SOURCES_EXTERNALLY)
 // Ignore incorrect warning
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wquoted-include-in-framework-header"
@@ -51,6 +44,7 @@ typedef NS_ENUM(OSStatus, SUError) {
     SUResumeAppcastError = 1004,
     SURunningTranslocated = 1005,
     SUWebKitTerminationError = 1006,
+    SUReleaseNotesError = 1007,
 
     // Download phase errors.
     SUTemporaryDirectoryError = 2000,
@@ -73,6 +67,8 @@ typedef NS_ENUM(OSStatus, SUError) {
     SUInstallationAuthorizeLaterError = 4008,
     SUNotValidUpdateError = 4009,
     SUAgentInvalidationError = 4010,
+    //SUInstallationRootInteractiveError = 4011,
+    SUInstallationWriteNoPermissionError = 4012,
     
     // API misuse errors.
     SUIncorrectAPIUsageError = 5000
@@ -101,7 +97,11 @@ typedef NS_ENUM(OSStatus, SPUNoUpdateFoundReason) {
     /**
      A new update is unavailable because the user's operating system version is too new for the update.
      */
-    SPUNoUpdateFoundReasonSystemIsTooNew
+    SPUNoUpdateFoundReasonSystemIsTooNew,
+    /**
+     A new update is unavailable because the user's system is an Intel Mac that doesn't support ARM64.
+     */
+    SPUNoUpdateFoundReasonHardwareDoesNotSupportARM64,
 };
 
 SU_EXPORT extern NSString *const SPUNoUpdateFoundReasonKey;

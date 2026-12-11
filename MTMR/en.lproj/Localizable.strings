@@ -17,6 +17,7 @@
 "Settings" = "Settings";
 "Haptic Feedback" = "Haptic Feedback";
 "Hide Control Strip" = "Hide Control Strip";
+"Hide Close Button" = "Hide Close Button";
 "Toggle current app in blacklist" = "Toggle current app in blacklist";
 "Start at login" = "Start at login";
 "Volume/Brightness gestures" = "Volume/Brightness gestures";

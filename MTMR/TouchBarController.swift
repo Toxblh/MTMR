@@ -399,6 +399,34 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
         isTouchBarPresented = true
         updateControlStripPresence()
         layoutChanges.send()
+        hideSystemCloseButtonIfNeeded()
+    }
+
+    /// With the Control Strip shown, macOS still adds its own close (x) button on the left, even after
+    /// DFRSystemModalShowsCloseBoxWhenFrontMost(false). The button is rebuilt on every present, so it is hidden each time.
+    private func hideSystemCloseButtonIfNeeded() {
+        guard AppSettings.showControlStripState, AppSettings.hideCloseButtonState else { return }
+        hideSystemCloseButton()
+        DispatchQueue.main.async { [weak self] in self?.hideSystemCloseButton() }
+    }
+
+    private func hideSystemCloseButton() {
+        guard let functionRow = NSClassFromString("NSFunctionRow") as? NSObject.Type else { return }
+        let selector = NSSelectorFromString("_topLevelFunctionRowViews")
+        guard functionRow.responds(to: selector),
+              let views = functionRow.perform(selector)?.takeUnretainedValue() as? [NSView]
+        else { return }
+        views.forEach { hideCloseButton(in: $0) }
+    }
+
+    private func hideCloseButton(in view: NSView) {
+        // MTMR's own items live in NSTouchBarView; never touch them.
+        if NSStringFromClass(type(of: view)) == "NSTouchBarView" { return }
+        if let button = view as? NSButton, button.image?.name() == "NSTouchBarCloseTemplate" {
+            button.isHidden = true
+            return
+        }
+        view.subviews.forEach { hideCloseButton(in: $0) }
     }
 
     func rootItem(at index: Int) -> NSTouchBarItem? {
@@ -445,6 +473,7 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
         touchBar.defaultItemIdentifiers = []
         touchBar.defaultItemIdentifiers = [basicViewIdentifier]
         layoutChanges.send()
+        hideSystemCloseButtonIfNeeded()
     }
 
     @objc func resetControlStrip() {

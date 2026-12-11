@@ -109,6 +109,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         TouchBarController.shared.resetControlStrip()
     }
 
+    @objc func toggleCloseButton(_ item: NSMenuItem) {
+        item.state = item.state == .on ? .off : .on
+        AppSettings.hideCloseButtonState = item.state == .on
+        if AppSettings.showControlStripState {
+            TouchBarController.shared.resetControlStrip()
+        }
+    }
+
     @objc func toggleBlackListedApp(_: Any?) {
         if let appIdentifier = TouchBarController.shared.frontmostApplicationIdentifier {
             if let index = TouchBarController.shared.blacklistAppIdentifiers.firstIndex(of: appIdentifier) {
@@ -207,6 +215,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let hideControlStrip = NSMenuItem(title: NSLocalizedString("Hide Control Strip", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleControlStrip(_:)), keyEquivalent: "T")
         hideControlStrip.state = AppSettings.showControlStripState ? .off : .on
 
+        let hideCloseButton = NSMenuItem(title: NSLocalizedString("Hide Close Button", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleCloseButton(_:)), keyEquivalent: "")
+        hideCloseButton.state = AppSettings.hideCloseButtonState ? .on : .off
+
         let hapticFeedback = NSMenuItem(title: NSLocalizedString("Haptic Feedback", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleHapticFeedback(_:)), keyEquivalent: "H")
         hapticFeedback.state = AppSettings.hapticFeedbackState ? .on : .off
 
@@ -225,6 +236,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(settingSeparator)
         menu.addItem(hapticFeedback)
         menu.addItem(hideControlStrip)
+        menu.addItem(hideCloseButton)
         menu.addItem(toggleBlackList)
         menu.addItem(startAtLogin)
         menu.addItem(multitouchGestures)

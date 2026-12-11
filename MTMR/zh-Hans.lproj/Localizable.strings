@@ -17,6 +17,7 @@
 "Settings" = "设置";
 "Haptic Feedback" = "触感反馈";
 "Hide Control Strip" = "隐藏控制条";
+"Hide Close Button" = "隐藏关闭按钮";
 "Toggle current app in blacklist" = "将当前应用加入/移出黑名单";
 "Start at login" = "登录时启动";
 "Volume/Brightness gestures" = "音量/亮度手势";

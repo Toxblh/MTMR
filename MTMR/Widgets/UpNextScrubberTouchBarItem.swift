@@ -232,7 +232,9 @@ class UpNextCalenderSource : IUpNextSource {
             self?.handleUpdate(note: note)
         }
         let authStatus = EKEventStore.authorizationStatus(for: .event)
-        if (authStatus != .authorized) {
+        // Access granted in an earlier run must count too, or the widget stays blank after every relaunch.
+        hasPermission = calendarAccessGranted(authStatus)
+        if !hasPermission {
             eventStore.requestAccess(to: .event){ [weak self] granted, error in
                 guard let self else { return }
                 self.hasPermission = granted;

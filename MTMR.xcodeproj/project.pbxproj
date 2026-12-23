@@ -125,6 +125,9 @@
 		F29F6A2524BC7148004FF8E4 /* UpNextScrubberTouchBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F29F6A2424BC7148004FF8E4 /* UpNextScrubberTouchBarItem.swift */; };
 		F3C2D0000000000000000002 /* LocalizedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C2D0000000000000000001 /* LocalizedText.swift */; };
 		F3C2D0000000000000000003 /* LocalizedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C2D0000000000000000001 /* LocalizedText.swift */; };
+		F8C69A819CC6C2A2792FF3D2 /* CalendarAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D07C3CE3CB9D92761FE4E92 /* CalendarAccess.swift */; };
+		AD8CABCBB31D70D5DD834A67 /* CalendarAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D07C3CE3CB9D92761FE4E92 /* CalendarAccess.swift */; };
+		5570BD2B332C6F14C14EC5A6 /* UpNextPermissionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E935B44B60FCF6BDCE38D0BD /* UpNextPermissionTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -260,6 +263,8 @@
 		BAF5AB5824317CAF00B04904 /* SwipeItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeItem.swift; sourceTree = "<group>"; };
 		F29F6A2424BC7148004FF8E4 /* UpNextScrubberTouchBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpNextScrubberTouchBarItem.swift; sourceTree = "<group>"; };
 		F3C2D0000000000000000001 /* LocalizedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedText.swift; sourceTree = "<group>"; };
+		2D07C3CE3CB9D92761FE4E92 /* CalendarAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarAccess.swift; sourceTree = "<group>"; };
+		E935B44B60FCF6BDCE38D0BD /* UpNextPermissionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpNextPermissionTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -383,6 +388,7 @@
 		B082B264205C7D8000BC04DC /* MTMRTests */ = {
 			isa = PBXGroup;
 			children = (
+				E935B44B60FCF6BDCE38D0BD /* UpNextPermissionTests.swift */,
 				36300E85209FD16700B31C71 /* .travis.yml */,
 				36C2ECDC207C723B003CDA33 /* ParseConfigTests.swift */,
 				18FAFFFCA7804052459C7CC9 /* JSONValueTests.swift */,
@@ -442,6 +448,7 @@
 		B0B88A07208CD12000A2C160 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				2D07C3CE3CB9D92761FE4E92 /* CalendarAccess.swift */,
 				6042B6A62083E03A00C525C8 /* AppScrubberTouchBarItem.swift */,
 				B04B7BB62087398C00C835D0 /* BatteryBarItem.swift */,
 				6027D1B72080E52A004FFDC7 /* BrightnessViewController.swift */,
@@ -618,6 +625,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F8C69A819CC6C2A2792FF3D2 /* CalendarAccess.swift in Sources */,
 				1A10CA1E0000000000000002 /* Localization.swift in Sources */,
 				B059D622205E03F5006E6B86 /* TouchBarController.swift in Sources */,
 				CE08AC456AFF4FEA928C81A2 /* TouchBarRuntime.swift in Sources */,
@@ -689,6 +697,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5570BD2B332C6F14C14EC5A6 /* UpNextPermissionTests.swift in Sources */,
+				AD8CABCBB31D70D5DD834A67 /* CalendarAccess.swift in Sources */,
 				1A10CA1E0000000000000003 /* Localization.swift in Sources */,
 				36300E9120A2D2B200B31C71 /* BackgroundColorTests.swift in Sources */,
 				F3C2D0000000000000000003 /* LocalizedText.swift in Sources */,
